@@ -1,0 +1,160 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary-color: #0d7ff2;
+  --background-color: #101a23;
+  --sidebar-bg: #1c2a38;
+  --text-primary: #ffffff;
+  --text-secondary: #90adcb;
+  --border-color: #314d68;
+  --input-bg: #223649;
+}
+
+.material-symbols-outlined {
+  font-variation-settings:
+  'FILL' 0,
+  'wght' 400,
+  'GRAD' 0,
+  'opsz' 24
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: var(--sidebar-bg);
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: var(--border-color);
+  border-radius: 4px;
+  border: 2px solid var(--sidebar-bg);
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: var(--primary-color);
+}
+
+.group:focus-within .tool-menu {
+  display: block;
+}
+
+.group-hover .mode-menu {
+  display: block;
+}
+
+/* Hover effects for sidebar links */
+aside a:hover {
+  background-color: var(--input-bg);
+}
+
+/* Hover effects for buttons */
+button:hover {
+  background-color: var(--input-bg);
+}
+
+/* Focus effects */
+textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--primary-color);
+}
+
+select:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--primary-color);
+}
+
+/* Custom checkbox styling */
+input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--text-secondary);
+  border-radius: 3px;
+  background-color: transparent;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+input[type="checkbox"]:checked {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+input[type="checkbox"]:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+input[type="checkbox"]:hover {
+  border-color: var(--primary-color);
+}
+
+input[type="checkbox"]:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--primary-color);
+}
+
+@layer base {
+  body {
+    @apply font-sans antialiased;
+    background-color: var(--background-color);
+    color: var(--text-primary);
+    font-family: Inter, "Noto Sans", sans-serif;
+  }
+  
+  * {
+    @apply box-border;
+  }
+}
+
+@layer components {
+  /* Custom button styles */
+  .btn-primary {
+    @apply bg-primary-600 hover:bg-primary-700 text-white font-medium py-3 px-4 rounded-md transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 focus:ring-offset-dark-bg disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  .btn-secondary {
+    @apply bg-dark-input hover:bg-dark-card text-dark-text hover:text-white font-medium py-3 px-4 rounded-md border border-dark-input transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 focus:ring-offset-dark-bg;
+  }
+  
+  /* Custom input styles */
+  .input-primary {
+    @apply w-full rounded-md border-none bg-dark-input py-3 pl-10 pr-4 text-base text-white placeholder:text-dark-text focus:border-primary-600 focus:ring-primary-600 transition-all duration-200;
+  }
+  
+  /* Custom card styles */
+  .card-primary {
+    @apply bg-dark-card border border-dark-input rounded-2xl p-8 shadow-dark-lg backdrop-blur-sm;
+  }
+  
+  /* Custom container styles */
+  .container-primary {
+    @apply bg-dark-bg min-h-screen;
+  }
+  
+  /* Custom text styles */
+  .text-primary {
+    @apply text-white;
+  }
+  
+  .text-secondary {
+    @apply text-dark-text;
+  }
+  
+  .text-accent {
+    @apply text-primary-600;
+  }
+}
