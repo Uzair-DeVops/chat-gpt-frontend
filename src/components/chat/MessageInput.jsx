@@ -1,12 +1,27 @@
-import React, { useState, useRef } from 'react'
+import React, { useState, useRef, useEffect } from 'react'
 import { Button } from '../ui'
 
-const MessageInput = ({ value, onChange, onSend, onKeyPress, disabled }) => {
+const MessageInput = ({ value, onChange, onSend, onKeyPress, disabled, isStreaming, onStop }) => {
   const [isToolMenuOpen, setIsToolMenuOpen] = useState(false)
   const [isToolsMenuOpen, setIsToolsMenuOpen] = useState(false)
   const [selectedTools, setSelectedTools] = useState([])
   const toolMenuRef = useRef(null)
   const toolsMenuRef = useRef(null)
+
+  // Handle clicking outside to close dropdowns
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (toolMenuRef.current && !toolMenuRef.current.contains(event.target)) {
+        setIsToolMenuOpen(false)
+      }
+      if (toolsMenuRef.current && !toolsMenuRef.current.contains(event.target)) {
+        setIsToolsMenuOpen(false)
+      }
+    }
+    
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [])
 
   const toolsOptions = [
     { id: 'web-search', name: 'Web Search', description: 'Search the internet for real-time information', icon: '🌐' },
@@ -71,8 +86,6 @@ const MessageInput = ({ value, onChange, onSend, onKeyPress, disabled }) => {
           value={value}
           onChange={(e) => onChange(e.target.value)}
           onKeyPress={onKeyPress}
-          onFocus={() => setIsToolMenuOpen(true)}
-          onBlur={() => setTimeout(() => setIsToolMenuOpen(false), 200)}
           disabled={disabled}
           style={{ 
             backgroundColor: 'var(--input-bg)', 
@@ -120,20 +133,44 @@ const MessageInput = ({ value, onChange, onSend, onKeyPress, disabled }) => {
           )}
         </div>
         <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-2">
-          <button className="p-2 rounded-full transition-colors" style={{ color: 'var(--text-secondary)' }}>
-            <span className="material-symbols-outlined">image</span>
+          <button className="w-8 h-8 rounded-full flex items-center justify-center transition-colors" style={{ color: 'var(--text-secondary)' }}>
+            <span className="material-symbols-outlined text-lg">image</span>
           </button>
-          <button className="p-2 rounded-full transition-colors" style={{ color: 'var(--text-secondary)' }}>
-            <span className="material-symbols-outlined">attach_file</span>
+          <button className="w-8 h-8 rounded-full flex items-center justify-center transition-colors" style={{ color: 'var(--text-secondary)' }}>
+            <span className="material-symbols-outlined text-lg">attach_file</span>
           </button>
-          <Button 
-            onClick={onSend}
-            disabled={!value.trim() || disabled}
-            size="sm"
+          <button 
+            onClick={isStreaming ? onStop : onSend}
+            disabled={!isStreaming && (!value.trim() || disabled)}
+            className={`w-8 h-8 rounded-full flex items-center justify-center transition-all duration-200 hover:opacity-80 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer ${
+              isStreaming 
+                ? 'bg-gray-600 hover:bg-gray-700' 
+                : 'bg-gray-200 hover:bg-gray-300'
+            }`}
           >
-            <span>Send</span>
-            <span className="material-symbols-outlined text-base ml-1">send</span>
-          </Button>
+            {isStreaming ? (
+              // Stop button - square icon
+              <div className="w-3 h-3 bg-white rounded-sm"></div>
+            ) : (
+              // Send button - arrow icon
+              <svg 
+                width="16" 
+                height="16" 
+                viewBox="0 0 24 24" 
+                fill="none" 
+                xmlns="http://www.w3.org/2000/svg"
+                className="text-gray-800"
+              >
+                <path 
+                  d="M12 19V5M5 12L12 5L19 12" 
+                  stroke="currentColor" 
+                  strokeWidth="2" 
+                  strokeLinecap="round" 
+                  strokeLinejoin="round"
+                />
+              </svg>
+            )}
+          </button>
         </div>
       </div>
     </div>

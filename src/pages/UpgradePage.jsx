@@ -84,8 +84,17 @@ function UpgradePage() {
     }
   ]
 
+  // Default conversation data for non-chat pages
+  const defaultConversationData = {
+    conversations: [],
+    currentConversationId: null,
+    loadConversation: () => {},
+    loadConversations: () => {},
+    clearChat: () => {}
+  }
+
   return (
-    <Layout>
+    <Layout conversationData={defaultConversationData}>
       {/* Main Content */}
       <main className="flex-1 p-8 bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 min-h-screen">
         <div className="max-w-6xl mx-auto">

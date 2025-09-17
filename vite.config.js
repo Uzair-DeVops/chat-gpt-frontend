@@ -5,12 +5,12 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   plugins: [react()],
   server: {
-    port: 3001,
+    port: 3002,
     open: true,
     host: '0.0.0.0',
     allowedHosts: 'all',
     hmr: {
-      clientPort: 443
+      clientPort: 3002
     },
     cors: true,
     strictPort: false

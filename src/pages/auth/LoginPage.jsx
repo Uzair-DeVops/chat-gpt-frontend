@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { testDummyJSONAPI } from '../../services/api/testApi'
+import { testBackendAPI } from '../../services/api/testApi'
 import AuthHeader from '../../components/auth/AuthHeader'
 import LoginForm from '../../components/auth/LoginForm'
 import SocialLogin from '../../components/auth/SocialLogin'
@@ -7,8 +7,8 @@ import TestCredentials from '../../components/auth/TestCredentials'
 
 function LoginPage() {
   const handleTestAPI = async () => {
-    console.log('Testing DummyJSON API...')
-    const result = await testDummyJSONAPI()
+    console.log('Testing Backend API...')
+    const result = await testBackendAPI()
     console.log('API Test Result:', result)
     alert(`API Test ${result.success ? 'PASSED' : 'FAILED'}. Check console for details.`)
   }

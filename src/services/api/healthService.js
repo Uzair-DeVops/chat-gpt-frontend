@@ -9,7 +9,7 @@ export const healthService = {
       return {
         status: response.data.status,
         message: response.data.message,
-        healthy: response.data.status === 'healthy'
+        healthy: response.data.status === 'healthy' || response.data.status === 'The server is running successfully'
       }
     } catch (error) {
       console.error('Health check error:', error)

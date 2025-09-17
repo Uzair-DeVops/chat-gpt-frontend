@@ -70,8 +70,17 @@ function MCPPage() {
     ))
   }
 
+  // Default conversation data for non-chat pages
+  const defaultConversationData = {
+    conversations: [],
+    currentConversationId: null,
+    loadConversation: () => {},
+    loadConversations: () => {},
+    clearChat: () => {}
+  }
+
   return (
-    <Layout>
+    <Layout conversationData={defaultConversationData}>
       {/* Main Content */}
       <main className="flex-1 p-8">
         <div className="max-w-4xl mx-auto">
@@ -190,5 +199,6 @@ function MCPPage() {
 }
 
 export default MCPPage
+
 
 

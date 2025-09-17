@@ -34,41 +34,45 @@ const Dropdown = ({
       <button
         onClick={() => !disabled && setIsOpen(!isOpen)}
         disabled={disabled}
-        className="w-full rounded-lg px-4 py-2 pr-8 font-semibold transition-colors focus:ring-2 border-0 flex items-center justify-between"
+        className="w-full rounded-lg px-3 py-2 text-sm font-medium transition-all duration-200 border-0 flex items-center justify-between hover:bg-gray-700/50 focus:outline-none"
         style={{ 
-          backgroundColor: 'var(--input-bg)', 
+          backgroundColor: '#2d3748', 
           color: 'white'
         }}
       >
-        <span>{selectedOption?.label || placeholder}</span>
-        <span className="material-symbols-outlined text-base">
-          {isOpen ? 'expand_less' : 'expand_more'}
+        <div className="flex items-center gap-2">
+          <span className="text-sm">{selectedOption?.label || placeholder}</span>
+        </div>
+        <span className="material-symbols-outlined text-sm text-gray-300 transition-transform duration-200" style={{ transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)' }}>
+          expand_more
         </span>
       </button>
       
       {isOpen && (
         <div 
-          className="absolute top-full left-0 mt-2 w-full rounded-lg shadow-lg z-10"
-          style={{ backgroundColor: 'var(--sidebar-bg)' }}
+          className="absolute top-full left-0 mt-1 w-full rounded-lg shadow-xl z-50 overflow-hidden"
+          style={{ backgroundColor: '#1a202c' }}
         >
-          <div className="p-2">
-            {options.map((option) => (
+          <div className="py-2">
+            {options.map((option, index) => (
               <button
                 key={option.value}
                 onClick={() => handleSelect(option)}
-                className="w-full text-left flex items-center gap-3 p-3 rounded-md hover:bg-[var(--input-bg)] transition-colors"
+                className="w-full text-left flex items-center justify-between px-4 py-3 hover:bg-gray-700/30 transition-colors duration-150"
               >
-                {option.icon && <span className="text-lg">{option.icon}</span>}
-                <div className="flex-1">
-                  <div className="text-white font-medium">{option.label}</div>
-                  {option.description && (
-                    <div className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-                      {option.description}
-                    </div>
-                  )}
+                <div className="flex items-center gap-3">
+                  {option.icon && <span className="text-sm">{option.icon}</span>}
+                  <div>
+                    <div className="text-white text-sm font-medium">{option.label}</div>
+                    {option.description && (
+                      <div className="text-xs text-gray-400 mt-1">
+                        {option.description}
+                      </div>
+                    )}
+                  </div>
                 </div>
                 {selectedValue === option.value && (
-                  <span className="material-symbols-outlined text-sm" style={{ color: 'var(--primary-color)' }}>
+                  <span className="material-symbols-outlined text-sm text-white">
                     check
                   </span>
                 )}

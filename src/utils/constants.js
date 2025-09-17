@@ -7,6 +7,7 @@ export const APP_CONFIG = {
 
 // Chat modes
 export const CHAT_MODES = [
+  { value: 'simple', label: 'Simple Mode' },
   { value: 'deep-search', label: 'Deep Search' },
   { value: 'create-image', label: 'Create Image' },
   { value: 'study-learn', label: 'Study & Learn' }

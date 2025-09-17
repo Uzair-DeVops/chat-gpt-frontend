@@ -27,8 +27,17 @@ function ProjectPage() {
     }
   }
 
+  // Default conversation data for non-chat pages
+  const defaultConversationData = {
+    conversations: [],
+    currentConversationId: null,
+    loadConversation: () => {},
+    loadConversations: () => {},
+    clearChat: () => {}
+  }
+
   return (
-    <Layout>
+    <Layout conversationData={defaultConversationData}>
       {/* Main Content */}
       <main className="flex-1 p-8">
         <div className="max-w-2xl mx-auto">

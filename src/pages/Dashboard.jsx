@@ -1,19 +1,34 @@
-import React, { useState } from 'react'
+import React, { useState, useCallback } from 'react'
 import { useAuth } from '../contexts/AuthContext'
 import { useNavigate } from 'react-router-dom'
 import Layout from '../components/layout/Layout'
 import ChatInterface from '../components/chat/ChatInterface'
 import { Dropdown } from '../components/ui'
-import { CHAT_MODES, AI_MODELS, MCP_OPTIONS } from '../utils/constants'
+import { CHAT_MODES, AI_MODELS } from '../utils/constants'
 
 function Dashboard() {
   const { user, logout, loading } = useAuth()
   const navigate = useNavigate()
   
   // State for dropdown selections
-  const [selectedMode, setSelectedMode] = useState('deep-search')
+  const [selectedMode, setSelectedMode] = useState('simple')
   const [selectedModel, setSelectedModel] = useState('gpt-4')
-  const [selectedMCPs, setSelectedMCPs] = useState(['openai'])
+  
+  // State for conversation data
+  const [conversationData, setConversationData] = useState({
+    conversations: [],
+    currentConversationId: null,
+    loadConversation: null,
+    loadConversations: null,
+    clearChat: null,
+    isLoadingConversations: false,
+    isLoadingConversation: false
+  })
+
+  // Memoize the callback to prevent infinite re-renders
+  const handleConversationData = useCallback((data) => {
+    setConversationData(data)
+  }, [])
 
   // Show loading state while user data is being fetched
   if (loading) {
@@ -38,44 +53,15 @@ function Dashboard() {
     navigate('/login')
   }
 
-  const handleMCPChange = (mcpId) => {
-    setSelectedMCPs(prev => {
-      if (prev.includes(mcpId)) {
-        return prev.filter(id => id !== mcpId)
-      } else {
-        return [...prev, mcpId]
-      }
-    })
-  }
-
-  const getSelectedMCPNames = () => {
-    if (selectedMCPs.length === 0) {
-      return 'None Selected'
-    } else if (selectedMCPs.length === 1) {
-      return MCP_OPTIONS.find(option => option.id === selectedMCPs[0])?.name
-    } else {
-      return `${selectedMCPs.length} MCPs Selected`
-    }
-  }
 
   return (
-    <Layout>
+    <Layout conversationData={conversationData}>
       <main className="flex-1 flex flex-col">
         <div className="flex-1 p-6 flex flex-col items-center">
           <div className="w-full max-w-4xl mx-auto flex flex-col h-full">
             {/* Control Bar */}
             <div className="flex justify-between items-center mb-6 gap-4">
               <div className="flex gap-4">
-                {/* MCP Selection */}
-                <div className="relative">
-                  <button 
-                    className="appearance-none rounded-lg px-4 py-2 pr-8 font-semibold transition-colors focus:ring-2 border-0 flex items-center gap-2" 
-                    style={{ backgroundColor: 'var(--input-bg)', color: 'white' }}
-                  >
-                    <span>MCP: {getSelectedMCPNames()}</span>
-                    <span className="material-symbols-outlined text-base">expand_more</span>
-                  </button>
-                </div>
 
                 {/* Model Selection */}
                 <Dropdown
@@ -103,7 +89,12 @@ function Dashboard() {
             </div>
             
             {/* Chat Interface */}
-            <ChatInterface />
+            <ChatInterface 
+              user={user}
+              selectedMode={selectedMode}
+              selectedModel={selectedModel}
+              onConversationData={handleConversationData}
+            />
           </div>
         </div>
       </main>

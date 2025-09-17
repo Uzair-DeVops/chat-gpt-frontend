@@ -3,6 +3,8 @@ export { apiClient, createApiClient } from './apiClient'
 export { authService } from './authService'
 export { userService } from './userService'
 export { healthService } from './healthService'
+export { chatService } from './chatService'
+export { testBackendAPI, testAuthAPI, runAPITests } from './testApi'
 
 // Service configuration
 export const API_CONFIG = {
